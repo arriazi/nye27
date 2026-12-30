@@ -111,7 +111,7 @@ footer{padding:28px 20px 96px;text-align:center}footer .hand{margin:0}
 <div class="duo"><b id="clock">23:54</b><div id="now"><span id="blk"></span><b id="ti"></b><span id="ar"></span></div></div>
 <input type="range" id="t" min="0" step="1" aria-label="Hora de la noche">
 <div class="ends"><span>21:00</span><span id="fin"></span></div>
-<div class="btns"><button class="btn" id="prev">Anterior</button><button class="btn" id="next">Siguiente</button><a class="btn f" id="sp" target="_blank" rel="noopener">Oírla en Spotify</a><button class="btn" id="copy">Copiar invitación</button></div>
+<div class="btns"><button class="btn" id="prev">Anterior</button><button class="btn" id="next">Siguiente</button><a class="btn f" id="sp" target="_blank" rel="noopener">Oírla en Spotify</a><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=POV%3A%20it%27s%20midnight%20in%20Latin%20America%20%F0%9F%8C%8E%20A%20New%20Year%27s%20Eve%202027%20party%20playlist%20%F0%9F%A5%82%20Cumbia%2C%20samba%2C%20merengue%2C%20reggaeton%2C%20house%20%26%20all-time%20classics.%20Bad%20Bunny%2C%20KAROL%20G%2C%20Doechii%2C%20Lady%20Gaga%2C%20Juan%20Luis%20Guerra%2C%20Celia%20Cruz.%20Press%20play%20at%209%20PM%2C%20cry%20at%20midnight%2C%20dance%20till%20sunrise%20%F0%9F%8C%85%0A%0A%F0%9F%8E%A7%20Spotify%3A%20https%3A%2F%2Fopen.spotify.com%2Fplaylist%2F7FfiNkOhfabX1AEcViVdZF%0A%0A%F0%9F%93%BA%20YouTube%3A%20https%3A%2F%2Fwww.youtube.com%2Fplaylist%3Flist%3DPLTA1PnlmgUFE">Enviar por WhatsApp</a></div>
 <div class="scroll" id="chips" aria-label="Momentos de la noche"></div>
 </div></section>
 <section id="grapes"><div class="wrap"><h2>El memorice de las 12 uvas</h2>
@@ -298,7 +298,6 @@ R.oninput=()=>set(+R.value);
 const go=d=>set(S[Math.max(0,Math.min(S.length-1,cur.i+d))].s);
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 R.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();go(d)}};
-$('copy').onclick=async()=>{const m='A las '+hh(cur.s)+' suena '+cur.t+' ('+cur.a+') y te quiero en la pista 💃\nhttps://tinyurl.com/nye27-party';let ok=1;try{await navigator.clipboard.writeText(m)}catch{ok=0}$('copy').textContent=ok?'Copiada, pégala en WhatsApp':'No se pudo copiar';setTimeout(()=>$('copy').textContent='Copiar invitación',2400)};
 async function copy(b,m,ok){const was=b.textContent;let t=ok;try{await navigator.clipboard.writeText(m)}catch{t='No se pudo copiar'}b.textContent=t;setTimeout(()=>b.textContent=was,2400)}
 // confeti
 const fx=$('fx'),g=fx.getContext('2d');let P=[],run=0;
