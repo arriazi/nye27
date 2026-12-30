@@ -369,78 +369,312 @@ function win(){if(pairs<6)return;const sec=Math.max(1,Math.round((Date.now()-t0-
 say(()=>L('Las 6 cábalas en '+tries+' intentos y '+sec+' segundos. '+(!best||tries<best?'Nuevo récord. El 2027 ya es tuyo.':'Tu récord es '+best+'.'),'All 6 charms in '+tries+' tries and '+sec+' seconds. '+(!best||tries<best?'New record. 2027 is already yours.':'Your record is '+best+'.')));last=tries;boom(innerWidth/2,innerHeight/2,180);prizeTx();$('prize').hidden=false;$('gift').hidden=false;$('grapes').className='won';upd();goTx()}
 $('go').onclick=()=>{deal();say(intro)};deal();
 // MÁQUINA DE LOS DESEOS: deseo | letra chica | número de la canción en la playlist
-const WISH=`Que tu ex te vea increíble, justo cuando esté comiendo un completo.|El completo chorrea. Tú no.|57
-Que encuentres plata en una chaqueta vieja.|La chaqueta es de otra persona.|151
-Que nadie te diga “¿tienes un minutito?” en todo enero.|Febrero escapa al control de la máquina.|146
-Que el asado empiece a la hora que dijeron.|Hasta la magia tiene límites. Lleva colación.|118
-Que tu Excel abra a la primera y sin un solo #REF!.|El de tu jefatura no está incluido.|41
-Que te toque ventana y al lado, nadie.|Atrás va una guagua con muchas opiniones.|145
-Que tu perro por fin te conteste.|Lleva años juntando reclamos.|72
-Que bailes como tú crees que bailas.|Se recomienda no pedir el video.|124
-Que el “te aviso” signifique que te avisan.|Avisan que no.|60
-Que tus plantas sobrevivan a tu cariño.|El cactus pide un poco de espacio.|35
-Que todas tus reuniones sean un correo.|Y que el correo no traiga adjunto.|127
-Que el wifi llegue hasta el baño.|Ahí se decide todo lo importante.|129
-Que tus audios de cuatro minutos reciban respuesta.|Un pulgar también es una respuesta.|33
-Que te inviten a un matrimonio con buena barra y poca vigilancia.|Vas a terminar liderando el trencito.|28
-Que pierdas el celular dos horas y seas inmensamente feliz.|Lo tenías en la mano.|150
-Que aparezca el par de todos tus calcetines.|Volvieron, pero ya no se hablan.|12
-Que tu horóscopo deje de echarle la culpa a Mercurio.|Mercurio pidió exactamente lo mismo.|40
-Que aprendas un idioma nuevo en la ducha.|Vas a hablarlo con eco.|99
-Que tu mamá descubra los stickers.|Ya es tarde para arrepentirse.|74
-Que llegues temprano a algo y alguien lo note.|No había nadie más.|43
-Que la palta esté en su punto justo cuando la abras.|Tienes once segundos.|50
-Que ganes esa discusión que tuviste en la ducha en 2017.|Por unanimidad.|147
-Que te pidan la receta y puedas negarte con elegancia.|Venía en un sobre.|17
-Que alguien muy guapo te pregunte la hora.|Quería saber la hora.|93
-Que el grupo de WhatsApp se ponga de acuerdo en una fecha.|Quedaron para el 2031.|153
+const WISH=`Que alguien te mande un audio y vaya directo al grano.|Dura once segundos. Enmárcalo.|1
+Que tu paso de baile se vuelva inolvidable.|Hay testigos. Hay videos.|2
+Que las 12 uvas te quepan sin poner cara de hámster.|Ya hay foto.|3
+Que te vistas de blanco y llegues impecable a las 12.|A las 12:01 sirvieron las lentejas.|4
+Que saltes siete olas y no se te vaya la chala.|La chala ya vive en Brasil.|5
+Que te inviten a un Mundial con todo pagado.|Es el del grupo del pádel.|6
+Que cierres el año sin dejar nada pendiente.|Te esperan 4.812 correos sin leer.|7
 Que el universo conspire a tu favor, en horario de oficina.|Con una hora de colación.|8
-Que tu lista de pendientes arda en un incendio simbólico.|Estaba respaldada en la nube.|141
-Que una señora en la feria te regale un limón y un consejo.|El limón te va a servir.|52
-Que te aplaudan al entrar a la cocina.|Se te cayó un plato.|108
-Que tu siesta de veinte minutos dure veinte minutos.|Despiertas en marzo.|144
-Que te quepa todo en el equipaje de mano.|Contigo sentada encima.|32
-Que nadie te quite la última papa frita.|Estaba en plato ajeno.|70
-Que el karaoke te pida otra.|Fue la máquina, no el público.|38
+Que encuentres el amor antes que el control remoto.|Los dos estaban debajo del cojín.|9
+Que quien te gusta vea tu historia primero.|Y tu tía, segunda, con comentario.|10
+Que te sirvan el pedazo más grande sin tener que mirarlo fijo.|Lo miraste fijo.|11
+Que aparezca el par de todos tus calcetines.|Volvieron, pero ya no se hablan.|12
+Que “la última y nos vamos” sea verdad por primera vez.|Va en la número seis.|13
+Que celebres hasta los logros chicos, como responder un correo.|Decía “ok, gracias”.|14
+Que tus caderas firmen lo que promete tu actitud.|Tu espalda pidió leer el contrato.|15
+Que sepas toda la letra de una canción en portugués.|Es “tchê tchê”, pero con sentimiento.|16
+Que te pidan la receta y puedas negarte con elegancia.|Venía en un sobre.|17
+Que tires confeti y no lo sigas barriendo en marzo.|Aparece uno en septiembre, en el refrigerador.|18
+Que entres a la cena con caminata de estreno de cine.|Traías la ensalada en un táper.|19
+Que tu destino venga con instrucciones.|En sueco y sin tornillos.|20
+Que un DJ te lea la mente.|Era tu primo con el celular en modo aleatorio.|21
+Que tu pelo haga caso justo la noche del 31.|El 1 renuncia.|22
+Que el corazón te haga bidi bidi por algo que no sea una oferta.|Era 2x1 en maletas.|23
+Que tu apodo familiar no salga nunca de la familia.|Tu mamá ya se lo contó a la garzona.|24
+Que te saquen a bailar antes de que te sientes a comer.|Traías el choripán en la mano.|25
+Que los exámenes del amor te salgan todos buenos.|El laboratorio pide repetir uno.|26
+Que cruces el año sin pedalear cuesta arriba.|Vives en Valparaíso.|27
+Que te inviten a un matrimonio con buena barra y poca vigilancia.|Vas a terminar liderando el trencito.|28
 Que te digan “voy saliendo” y sea verdad.|Van saliendo de la ducha.|29
+Que tu tío baile sin preguntar de quién es la canción.|Te preguntó igual. Dos veces.|30
+Que nades entre tiburones y salgas con contrato.|El tiburón pedía tres años de experiencia.|31
+Que te quepa todo en el equipaje de mano.|Contigo sentada encima.|32
+Que tus audios de cuatro minutos reciban respuesta.|Un pulgar también es una respuesta.|33
+Que el mundo deje de dibujar a Chile como un pasillo.|Tu departamento sí es un pasillo.|34
+Que tus plantas sobrevivan a tu cariño.|El cactus pide un poco de espacio.|35
+Que cambies de vida, de corte de pelo o de silla.|En ese orden de dificultad.|36
+Que tu septiembre dure una semana de verdad.|Dura tres. Trae anticucho.|37
+Que el karaoke te pida otra.|Fue la máquina, no el público.|38
+Que tu cumpleaños caiga viernes todos los años.|El calendario pidió hablar contigo.|39
+Que tu horóscopo deje de echarle la culpa a Mercurio.|Mercurio pidió exactamente lo mismo.|40
+Que tu Excel abra a la primera y sin un solo #REF!.|El de tu jefatura no está incluido.|41
+Que tengas un buen presentimiento y sea correcto.|Era hambre.|42
+Que llegues temprano a algo y alguien lo note.|No había nadie más.|43
+Que al quemar el monigote del año viejo se vayan todos tus malos ratos.|Llevaba tus audífonos en el bolsillo.|44
+Que a las 23:55 todos tengan su copa llena.|Falta la del que fue a buscar hielo a las 22:00.|45
+Que abraces a todos a las 12 sin olvidar a nadie.|El perro va dos veces.|46
+Que saques más fotos y menos capturas de pantalla.|Tienes 3.200 capturas. Una es útil.|47
+Que tus propósitos lleguen vivos al 2 de enero.|El 1 no cuenta. Era feriado.|48
+Que la vida te dé carnaval y el jefe te dé el lunes.|Te dio el lunes para ponerte al día.|49
+Que la palta esté en su punto justo cuando la abras.|Tienes once segundos.|50
+Que alguien grite tu nombre en una fiesta y sea para algo bueno.|Bloqueaste el portón con el auto.|51
+Que una señora en la feria te regale un limón y un consejo.|El limón te va a servir.|52
+Que encuentres un tesoro en el fondo de la cartera.|Era una boleta de 2019 y un caramelo.|53
+Que la cola de mono te quede como la de tu abuela.|“Le falta algo”, dijo tu abuela.|54
+Que te digan que es una locura y sea una idea brillante.|Quieres ponerle ruedas al sillón.|55
+Que se te perdonen los tres panes de Pascua.|El cuarto está en revisión.|56
+Que tu ex te vea increíble, justo cuando esté comiendo un completo.|El completo chorrea. Tú no.|57
+Que por fin haya suficiente hielo.|No hay. Nunca ha habido.|58
+Que cuando pregunten quién lava los platos, nadie mire hacia ti.|Levantaste la mano para el postre.|59
+Que el “te aviso” signifique que te avisan.|Avisan que no.|60
+Que olvides a tu ex, pero no la clave del wifi.|Era la misma.|61
+Que ese mensaje que no mandaste se quede sin mandar.|Quedó en borradores con diseño y todo.|62
+Que toques un instrumento en público y nadie te lo quite.|Era una zampoña y son las cuatro de la mañana.|63
+Que te compres zapatillas blancas y nadie las estrene por ti.|Pisotón a las 00:03.|64
+Que tu gato termine la canción que tú empiezas.|Dijo “miau” y te robó el protagonismo.|65
+Que la bencina baje y se quede abajo.|Bajó dos pesos. Hay cadena nacional de festejo.|66
+Que envuelvas un regalo y no parezca una empanada.|Quedó con repulgue.|67
+Que levantes las manos y el polerón no se te quede en la cabeza.|Bailaste así dos canciones.|68
+Que tus pepas de calabaza sean todo el snack que necesitas.|Hay una bolsa de papas detrás del cojín.|69
+Que nadie te quite la última papa frita.|Estaba en plato ajeno.|70
+Que lo que pasó en el paseo de fin de año se quede ahí.|Está en el grupo. Con stickers.|71
+Que tu perro por fin te conteste.|Lleva años juntando reclamos.|72
+Que tu cadera no mienta en la selfie del gimnasio.|Fuiste una vez. Rindió para doce fotos.|73
+Que tu mamá descubra los stickers.|Ya es tarde para arrepentirse.|74
+Que tu tía cambie de pregunta en la cena del 31.|Ahora quiere saber cuánto pagas de arriendo.|75
+Que tu vecino descubra los audífonos.|Los descubrió. Canta igual.|76
+Que conozcas Nueva York sin convertir a pesos.|El café costó un arriendo.|77
+Que hagas una rutina de baile y nadie salga lesionado.|La lámpara está estable.|78
+Que tus propios inicios te den ternura y no vergüenza.|Tu primer TikTok sigue público.|79
+Que des la vuelta a la manzana con la maleta y te salga Dubái.|Te salió Rancagua. Precioso igual.|80
+Que tu maleta de las 12 pase por equipaje de mano.|La aerolínea te cobró la cuadra.|81
+Que contesten “¿aló?” y no sea un robot.|Era un robot, pero muy amoroso.|82
+Que quepas en el vestido del año pasado.|Cupo un brazo. El brazo se ve increíble.|83
+Que en tu viaje haya cocos, hamaca y cero señal.|Subiste 34 historias.|84
+Que haya paz entre los que pelean por el parlante.|Tregua hasta las 02:15.|85
+Que te imagines en la playa y al abrir los ojos estés ahí.|Es una reunión con fondo de playa.|86
+Que tu casa de campo en la Provenza se manifieste.|Se manifestó un aromatizador de lavanda.|87
+Que superes todo con la frente en alto y la cuenta silenciada.|La miras desde el perfil de tu prima.|88
+Que conozcas a alguien en la fila del baño y sea para siempre.|La fila, digo.|89
+Que tu grupo de amigas concrete el viaje.|Concretaron el nombre del grupo.|90
+Que tu cámara enfoque a la primera.|Límpiale el lente, mi amor.|91
+Que todo el mundo salga de fiesta y tú tengas la mejor noche en pijama.|A las 22:40 ya estabas roncando.|92
+Que alguien muy guapo te pregunte la hora.|Quería saber la hora.|93
+Que juegues GTA 6 e igual veas la luz del sol.|La viste. Adentro del juego.|94
+Que el pasillo del súper te sienta como pasarela.|Desfilaste hasta la caja equivocada.|95
+Que tu foto de perfil hecha con IA se parezca a ti.|Se parece a tu primo, con mejor piel.|96
+Que la IA te escriba un correo sin “espero que te encuentres bien”.|Nadie se encuentra bien. Es 31.|97
+Que tengas tu era de villana y des susto de verdad.|Paraste a saludar a un perro.|98
+Que aprendas un idioma nuevo en la ducha.|Vas a hablarlo con eco.|99
+Que lo vuelvas a hacer y esta vez salga bien.|El flequillo no.|100
+Que te pongas al día con esa amiga que vive lejos.|Van en el minuto 90 de audio.|101
+Que tu vida se vea como tu carpeta de Pinterest.|La carpeta también tiene fotos de ollas.|102
+Que cortes por lo sano y con buen peinado.|Cortaste la torta. Vale igual.|103
+Que tu casa se ordene sola antes de que lleguen las visitas.|Todo está en el clóset. No lo abras.|104
+Que en el aeropuerto te vean pinta de celebridad.|Te pidieron una foto. Que la sacaras tú.|105
+Que nades en abundancia y no en pestañas abiertas.|Van 41. Una tiene música.|106
+Que te escondas debajo de la mesa a las 12 y salgas con pareja.|Saliste con el perro. Ya es oficial.|107
+Que te aplaudan al entrar a la cocina.|Se te cayó un plato.|108
+Que te salga el moonwalk sin botar el árbol de Pascua.|El árbol cayó con ritmo.|109
+Que tengas tanto estilo que te pidan el link.|Era de tu mamá. No hay link.|110
+Que ganes toda discusión con una sola ceja.|Tu mamá lo inventó.|111
+Que tu foto quede linda sin decir “otra, por si acaso”.|Hay 86 por si acaso.|112
+Que la pista se abra cuando entres.|Se te había desatado un cordón.|113
+Que tu chiste se entienda sin que lo expliques.|Lo explicaste. Con dibujo.|114
+Que llegue el verano a tu cuerpo y no solo a la cuenta del agua.|Llegó en forma de polera marcada.|115
+Que tus rodillas aguanten hasta abajo.|Hasta abajo sí. Para arriba, manda refuerzos.|116
+Que la teleserie de frutas hecha con IA tenga final feliz.|La piña demandó al mango. Continuará.|117
+Que el asado empiece a la hora que dijeron.|Hasta la magia tiene límites. Lleva colación.|118
+Que el primer sol del año te pille con bloqueador.|Te pilló durmiendo en la reposera.|119
+Que barras la mala onda hacia la calle a las 12.|El viento la trajo de vuelta. Barre con ganas.|120
+Que tu único lamento del año sea no haber repetido lentejas.|Repetiste. Tres veces.|121
 Que adoptes un hábito nuevo y te dure hasta el jueves.|Este jueves.|122
-Que cambies de vida, de corte de pelo o de silla.|En ese orden de dificultad.|36`.split('\n').map(l=>l.split('|'));
-const WE=`May your ex see you looking incredible, right as they’re eating a chili dog.|The chili dog drips. You don’t.
-May you find cash in an old jacket.|The jacket belongs to someone else.
-May nobody say “got a quick minute?” all January.|February is beyond the machine’s control.
-May the barbecue start when they said it would.|Even magic has limits. Bring a snack.
-May your spreadsheet open first try, without a single #REF!.|Your boss’s is not included.
-May you get the window seat and nobody next to you.|There’s a baby with opinions right behind.
-May your dog finally answer you.|He’s been saving up complaints for years.
-May you dance the way you think you dance.|We advise against asking for the video.
-May “I’ll let you know” mean they let you know.|They let you know it’s a no.
-May your plants survive your love.|The cactus is asking for some space.
-May all your meetings be an email.|And may the email have no attachment.
-May the wifi reach the bathroom.|That’s where the real decisions happen.
-May your four-minute voice notes get a reply.|A thumbs up is also a reply.
-May you be invited to a wedding with a good bar and low supervision.|You’ll end up leading the conga line.
-May you lose your phone for two hours and be wildly happy.|It was in your hand.
-May all your socks find their other half.|They’re back together, but not speaking.
-May your horoscope stop blaming Mercury.|Mercury asked for the exact same thing.
-May you learn a new language in the shower.|You’ll speak it with an echo.
-May your mom discover stickers.|Too late for regrets.
-May you arrive early and have someone notice.|There was no one else there.
-May the avocado be perfect when you cut it.|You have eleven seconds.
-May you win that argument you had in the shower in 2017.|Unanimously.
-May they ask for the recipe and may you decline with elegance.|It came in a packet.
-May someone gorgeous ask you for the time.|They wanted the time.
-May the group chat agree on a date.|It’s set for 2031.
+Que tu amiga que fue una vez a Brasil deje de hablar en portugués.|“Saudade”, respondió.|123
+Que bailes como tú crees que bailas.|Se recomienda no pedir el video.|124
+Que pidas tres deseos y ninguno sea una cuota.|El tercero venía en doce.|125
+Que por una vez salgas de la casa con tiempo.|Se te quedó el celular. Suerte.|126
+Que todas tus reuniones sean un correo.|Y que el correo no traiga adjunto.|127
+Que te quieran como quieres tú al pan recién hecho.|Es una vara altísima.|128
+Que el wifi llegue hasta el baño.|Ahí se decide todo lo importante.|129
+Que el anillo en la copa te traiga amor.|Te trajo champaña con gusto a anillo.|130
+Que hables con alguien toda la noche sin mirar el celular.|Se te había apagado.|131
+Que tu video hecho con IA tenga cinco dedos por mano.|Tiene siete. Tocan piano precioso.|132
+Que te arregles tanto que el espejo te pida selfie.|Salió movida.|133
+Que te demuestren amor con hechos y no con reels.|Te mandó un reel sobre hechos.|134
+Que el billete en el zapato se multiplique mientras bailas.|Ahora son dos mitades.|135
+Que tu parlante se conecte a tu celular a la primera.|Se conectó al del vecino. Buen gusto.|136
+Que tu maleta dé la vuelta al mundo y vuelva contigo.|Ella fue. Tú sigues en la correa 4.|137
+Que por fin aprendas piano.|Te sabes dos notas. Las tocas con mucho carácter.|138
+Que pierdas algo este año y sea la vergüenza.|También perdiste las llaves.|139
+Que la fila del baño avance.|Alguien adentro está haciendo un en vivo.|140
+Que tu lista de pendientes arda en un incendio simbólico.|Estaba respaldada en la nube.|141
+Que la marea te devuelva los lentes de sol.|Los trae puestos un lobo marino. Le quedan mejor.|142
+Que te adoren sin que tengas que llevar postre.|Lleva postre, por si acaso.|143
+Que tu siesta de veinte minutos dure veinte minutos.|Despiertas en marzo.|144
+Que te toque ventana y al lado, nadie.|Atrás va una guagua con muchas opiniones.|145
+Que nadie te diga “¿tienes un minutito?” en todo enero.|Febrero escapa al control de la máquina.|146
+Que ganes esa discusión que tuviste en la ducha en 2017.|Por unanimidad.|147
+Que tu calzón amarillo haga su trabajo.|Pidió vacaciones. Úsalo al revés.|148
+Que tengas un día lindo un martes cualquiera.|Sin letra chica. Los martes lo merecen.|149
+Que pierdas el celular dos horas y seas inmensamente feliz.|Lo tenías en la mano.|150
+Que encuentres plata en una chaqueta vieja.|La chaqueta es de otra persona.|151
+Que el 1 de enero amanezcas como en comercial de yogur.|Amaneciste como el yogur.|152
+Que el grupo de WhatsApp se ponga de acuerdo en una fecha.|Quedaron para el 2031.|153`.split('\n').map(l=>l.split('|'));
+const WE=`May someone send you a voice note that gets to the point.|Eleven seconds long. Frame it.
+May your dance move become unforgettable.|There are witnesses. There’s footage.
+May all 12 grapes fit without you looking like a hamster.|There’s already a photo.
+May your all-white outfit make it to midnight.|At 12:01 they served the lentils.
+May you jump seven waves and keep both flip-flops.|One of them lives in Brazil now.
+May you get invited to a World Cup, all expenses paid.|It’s your padel group’s.
+May you end the year with nothing left to do.|You have 4,812 unread emails.
 May the universe conspire in your favor, during office hours.|With an hour for lunch.
-May your to-do list burn in a symbolic fire.|It was backed up to the cloud.
-May a lady at the market give you a lemon and some advice.|You’ll need the lemon.
-May you be applauded as you enter the kitchen.|You dropped a plate.
-May your twenty-minute nap last twenty minutes.|You wake up in March.
-May everything fit in your carry-on.|With you sitting on it.
-May nobody take your last french fry.|It was on someone else’s plate.
-May the karaoke ask you for one more.|It was the machine, not the crowd.
+May you find love before you find the remote.|Both were under the cushion.
+May your crush be the first to see your story.|And your aunt second, with a comment.
+May you get the biggest slice without staring at it.|You stared at it.
+May all your socks find their other half.|They’re back together, but not speaking.
+May “one last song and we’re leaving” finally be true.|This is number six.
+May you celebrate the small wins, like answering one email.|It said “ok, thanks”.
+May your hips back up your attitude.|Your back would like to read the contract.
+May you know every word of a song in Portuguese.|It’s mostly syllables, but with feeling.
+May they ask for the recipe and may you decline with elegance.|It came in a packet.
+May you throw confetti and not still be sweeping it in March.|You’ll find one in September. In the fridge.
+May you walk into dinner like it’s a movie premiere.|You were carrying salad in Tupperware.
+May your destiny come with instructions.|In Swedish. Missing two screws.
+May a DJ read your mind.|It was your cousin, on shuffle.
+May your hair behave on New Year’s Eve.|It resigns on January 1.
+May your heart flutter for something other than a sale.|It was 2-for-1 suitcases.
+May your family nickname never leave the family.|Your mom already told the waitress.
+May someone ask you to dance before you sit down to eat.|You were holding a choripán.
+May all your love tests come back positive.|The lab wants to redo one.
+May the whole year be downhill.|You live in Valparaíso.
+May you be invited to a wedding with a good bar and low supervision.|You’ll end up leading the conga line.
 May “I’m on my way” be true.|On their way out of the shower.
+May your uncle dance without asking who sings this.|He asked. Twice.
+May you swim with sharks and come out with a contract.|The shark wanted three years’ experience.
+May everything fit in your carry-on.|With you sitting on it.
+May your four-minute voice notes get a reply.|A thumbs up is also a reply.
+May the world stop drawing Chile as a hallway.|Your apartment really is a hallway.
+May your plants survive your love.|The cactus is asking for some space.
+May you change your life, your haircut or your chair.|In that order of difficulty.
+May your September party last just one week.|It lasts three. Bring skewers.
+May the karaoke ask you for one more.|It was the machine, not the crowd.
+May your birthday fall on a Friday every year.|The calendar would like a word.
+May your horoscope stop blaming Mercury.|Mercury asked for the exact same thing.
+May your spreadsheet open first try, without a single #REF!.|Your boss’s is not included.
+May you have a good feeling and may it be right.|It was hunger.
+May you arrive early and have someone notice.|There was no one else there.
+May your bad times go up in smoke with the Old Year doll.|Your earbuds were in its pocket.
+May every glass be full by 11:55.|Except for the guy who went for ice at 10.
+May you hug everyone at midnight and forget no one.|The dog gets two.
+May you take more photos and fewer screenshots.|You have 3,200 screenshots. One is useful.
+May your resolutions survive until January 2.|The 1st doesn’t count. It was a holiday.
+May life give you a carnival and your boss give you Monday.|You got Monday. To catch up.
+May the avocado be perfect when you cut it.|You have eleven seconds.
+May someone shout your name at a party for a good reason.|You parked in front of the gate.
+May a lady at the market give you a lemon and some advice.|You’ll need the lemon.
+May you find treasure at the bottom of your bag.|A 2019 receipt and one candy.
+May your cola de mono taste like grandma’s.|“It’s missing something,” said grandma.
+May they call it crazy and may it be brilliant.|You want to put wheels on the couch.
+May you be forgiven for all three Christmas cakes.|The fourth is under review.
+May your ex see you looking incredible, right as they’re eating a chili dog.|The chili dog drips. You don’t.
+May there finally be enough ice.|There isn’t. There never has been.
+May nobody look at you when they ask who’s doing the dishes.|You raised your hand for dessert.
+May “I’ll let you know” mean they let you know.|They let you know it’s a no.
+May you forget your ex but not the wifi password.|They were the same.
+May that text you didn’t send stay unsent.|It’s in your drafts, fully formatted.
+May you play an instrument in public and may nobody take it away.|It’s a pan flute and it’s 4 a.m.
+May you buy white sneakers and nobody steps on them.|Stepped on at 12:03.
+May your cat finish the song you start.|It said “meow” and stole the show.
+May gas prices go down and stay down.|Two pesos lower. The nation rejoices.
+May you wrap a gift that doesn’t look like an empanada.|You even crimped the edges.
+May you throw your hands up without getting stuck in your hoodie.|You danced like that for two songs.
+May pumpkin seeds be all the snack you need.|There’s a bag of chips behind the cushion.
+May nobody take your last french fry.|It was on someone else’s plate.
+May what happened at the office party stay there.|It’s in the group chat. As stickers.
+May your dog finally answer you.|He’s been saving up complaints for years.
+May your gym selfie tell the truth.|You went once. You got twelve photos.
+May your mom discover stickers.|Too late for regrets.
+May your aunt ask a new question at dinner.|Now she wants to know your rent.
+May your neighbor discover headphones.|He did. He still sings.
+May you visit New York without converting to pesos.|The coffee cost a month’s rent.
+May your dance routine injure no one.|The lamp is in stable condition.
+May your early work make you smile, not cringe.|Your first TikTok is still public.
+May your lucky suitcase walk get you Dubai.|You got Rancagua. Also lovely.
+May your midnight suitcase count as a carry-on.|The airline charged you for the block.
+May you answer a call and not get a robot.|It was a robot. A very sweet one.
+May last year’s dress still fit.|One arm fits. The arm looks amazing.
+May your trip have coconuts, a hammock and no signal.|You posted 34 stories.
+May there be peace between those fighting over the speaker.|Ceasefire ends at 2:15.
+May you picture the beach, open your eyes and be there.|It’s a video call with a beach background.
+May your country house in Provence manifest itself.|A lavender air freshener manifested.
+May you move on with your head high and their account muted.|You check it from your cousin’s profile.
+May you meet someone in the bathroom line and may it last forever.|The line, that is.
+May your friends finally book that trip.|They booked the group chat name.
+May your camera focus on the first try.|Wipe the lens, honey.
+May everyone go out partying while you have the best night in pajamas.|By 10:40 you were snoring.
+May someone gorgeous ask you for the time.|They wanted the time.
+May you play GTA 6 and still see sunlight.|You saw it. In the game.
+May the supermarket aisle feel like a runway.|You strutted to the wrong register.
+May your AI profile picture look like you.|It looks like your cousin, with better skin.
+May AI write your email without “I hope this finds you well”.|Nobody is well. It’s the 31st.
+May your villain era be truly terrifying.|You stopped to pet a dog.
+May you learn a new language in the shower.|You’ll speak it with an echo.
+May you do it again and may it work this time.|Not the bangs.
+May you catch up with that friend who lives far away.|You’re 90 minutes into voice notes.
+May your life look like your Pinterest board.|The board is mostly pots.
+May you make a clean cut with great hair.|You cut the cake. Still counts.
+May your house tidy itself before guests arrive.|It’s all in the closet. Don’t open it.
+May you look like a celebrity at the airport.|They asked for a photo. For you to take it.
+May you swim in abundance and not in open tabs.|41 so far. One is playing music.
+May you hide under the table at midnight and come out with a partner.|You came out with the dog. It’s official.
+May you be applauded as you enter the kitchen.|You dropped a plate.
+May you moonwalk without knocking over the tree.|It fell on beat.
+May you be so stylish that people ask for the link.|It was your mom’s. No link.
+May you win every argument with one eyebrow.|Your mom invented that.
+May your photo turn out great without a “one more, just in case”.|There are 86 just-in-cases.
+May the dance floor part when you walk in.|Your shoelace was undone.
+May your joke land without an explanation.|You explained it. With a drawing.
+May summer reach your body and not just your water bill.|It arrived as a T-shirt tan.
+May your knees make it all the way down.|Down is fine. Send help for up.
+May the AI fruit soap opera have a happy ending.|The pineapple sued the mango. To be continued.
+May the barbecue start when they said it would.|Even magic has limits. Bring a snack.
+May the first sun of the year find you wearing sunscreen.|It found you asleep on a deck chair.
+May you sweep the bad vibes out the door at midnight.|The wind blew them back. Sweep harder.
+May your only regret be not having seconds of lentils.|You had thirds.
 May you pick up a new habit and keep it until Thursday.|This Thursday.
-May you change your life, your haircut or your chair.|In that order of difficulty.`.split('\n').map(l=>l.split('|'));
+May your friend who went to Brazil once stop speaking Portuguese.|“Saudade,” she replied.
+May you dance the way you think you dance.|We advise against asking for the video.
+May you make three wishes and may none of them be a payment.|The third came in 12 installments.
+May you leave the house on time for once.|You forgot your phone. Good luck.
+May all your meetings be an email.|And may the email have no attachment.
+May someone love you the way you love fresh bread.|That’s a very high bar.
+May the wifi reach the bathroom.|That’s where the real decisions happen.
+May the ring in your glass bring you love.|It brought you ring-flavored champagne.
+May you talk to someone all night without checking your phone.|It was dead.
+May your AI video have five fingers per hand.|It has seven. Beautiful piano player.
+May you look so good the mirror asks for a selfie.|It came out blurry.
+May someone show you love with actions, not reels.|They sent you a reel about actions.
+May the bill in your shoe multiply while you dance.|Now it’s two halves.
+May your speaker connect to your phone on the first try.|It connected to the neighbor’s. Great taste.
+May your suitcase go around the world and come back to you.|It went. You’re still at carousel 4.
+May you finally learn the piano.|You know two notes. You play them with conviction.
+May you lose something this year and may it be your shame.|You also lost your keys.
+May the bathroom line move.|Someone in there is livestreaming.
+May your to-do list burn in a symbolic fire.|It was backed up to the cloud.
+May the tide return your sunglasses.|A sea lion is wearing them. They look better on him.
+May they adore you even if you don’t bring dessert.|Bring dessert, just in case.
+May your twenty-minute nap last twenty minutes.|You wake up in March.
+May you get the window seat and nobody next to you.|There’s a baby with opinions right behind.
+May nobody say “got a quick minute?” all January.|February is beyond the machine’s control.
+May you win that argument you had in the shower in 2017.|Unanimously.
+May your lucky yellow underwear do its job.|It asked for time off. Wear it inside out.
+May you have a lovely day on a random Tuesday.|No fine print. Tuesdays deserve it.
+May you lose your phone for two hours and be wildly happy.|It was in your hand.
+May you find cash in an old jacket.|The jacket belongs to someone else.
+May you wake up on January 1 like a yogurt commercial.|You woke up like the yogurt.
+May the group chat agree on a date.|It’s set for 2031.`.split('\n').map(l=>l.split('|'));
 const AE=['Granted. Delivery window: between January 1 and never.','Received. You are number 4,812 in line.','Approved with comments. You are the comment.','The machine read it out loud. So sorry.','Half granted. Pick which half.','Processing. We’re missing your signature, your faith and a photocopy.','Granted, but to the person next to you.','The machine needs more context and another coin.','Yes. Don’t ask how.','Accepted. The gods of reggaeton have been notified.'];
 // respuestas cuando la persona escribe su propio deseo
 const ANS=['Concedido. Plazo de entrega: entre el 1 de enero y nunca.','Recibido. Eres el número 4.812 de la fila.','Aprobado con observaciones. La observación eres tú.','La máquina lo leyó en voz alta. Mil disculpas.','Concedido a medias. Elige cuál mitad.','En trámite. Falta tu firma, tu fe y una fotocopia.','Concedido, pero a la persona de al lado.','La máquina pide más contexto y otra moneda.','Sí. No preguntes cómo.','Aceptado. Los dioses del reggaetón ya fueron notificados.'],ASG=[41,50,8,122,146,39,40,17,95,127];
@@ -537,7 +771,7 @@ $('mqcap').onclick=async()=>{if(st!=='cap')return;st='open';const id=run,k=calm?
 $('mqag').onclick=()=>{old=document.createElement('canvas');old.width=780;old.height=1180;old.getContext('2d').drawImage($('mqcv'),0,0);reset();tw(450,t=>fade=1-t);$('mqst').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
 function ready(){st='coin';$('mqcoin').hidden=false;$('mqcoin').disabled=false;place();tip(['toca o arrastra','tap or drag'],8,G.rest[1]/2-94);draw();idle(run)}
 function reset(){run++;ang=settle=tick0=0;ex=-1;exA=1;shake=0;Object.assign(C,{x:G.rest[0],y:G.rest[1],a:0,r:0,s:1,h:0,rest:1,on:1,clip:0,gl:-1});$('mqsh').className='';$('mqpap').hidden=true;$('mqpap').getAnimations().forEach(a=>a.cancel());$('mqrol').getAnimations().forEach(a=>a.cancel());$('mqcap').hidden=true;$('mqknob').disabled=true;$('mqknob').className='';ready()}
-function fit(){const e=$('mqst'),n=$('mqin').style;e.style.height='';const w=e.clientWidth,sw=innerWidth<860,h=sw?e.clientHeight:1e9,k=Math.min(w/390,h/590,1.25);n.transform=`translate(${(w-390*k)/2}px,${sw?(h-590*k)/2:0}px) scale(${k})`;n.setProperty('--iz',Math.max(1,Math.min(1.2,.96/k)));if(!sw)e.style.height=590*k+'px'}addEventListener('resize',fit);fit();
+function fit(){const e=$('mqst'),n=$('mqin').style;e.style.height='';const w=e.clientWidth,sw=innerWidth<860,h=sw?e.clientHeight:1e9,k=Math.min(w/390,h/590,1.25);n.transform=`translate(${(w-390*k)/2}px,${sw?(h-590*k)/2:0}px) scale(${k})`;n.setProperty('--iz',Math.max(1,Math.min(1.12,.96/k)));if(!sw)e.style.height=590*k+'px'}addEventListener('resize',fit);fit();
 const load=M=>{$('gift').firstChild.src=M.crest;const A={...M};$('mqcb').src=A.cb;$('mqct').src=A.ct;delete A.cb;delete A.ct;
 return Promise.all(Object.keys(A).map(k=>new Promise((r,j)=>{const m=new Image;m.onload=()=>{I[k]=m;if(k==='base')g.drawImage(m,0,0);(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(r)};m.onerror=j;m.src=A[k]}))).then(()=>{$('mqld').hidden=true;reset()})};
 const fail=()=>{$('mqld').textContent=L('No cargó la máquina. Recarga la página.','The machine didn’t load. Refresh the page.')};
@@ -550,8 +784,7 @@ mqToss=()=>{if(st==='done')reset();toss()};mqTx=()=>{const e=$('mqtip');e.textCo
 // cuenta regresiva
 const M=new Date(2027,0,1),N=new Date(2028,0,1);
 // un solo mensaje, que se adapta a lo que hiciste en la página
-let fase=-1;const upd=()=>{const i=Math.max(0,fase),rec=last?L('Saqué las 6 cábalas del memorice en '+last+' intentos 🍇 ¿Me ganas?','I matched all 6 lucky charms in '+last+' tries 🍇 Beat that?'):'',w=wtxt||rec;
-$('wa2').hidden=!wtxt;$('wa2').href=$('wa').href=wa(L(['Ya tengo la música del 31 🪩','¡Feliz 2027! La música la pongo yo 🪩','Música para el asado del 1 🪩','La playlist para la próxima fiesta 🪩'],['New Year’s Eve music: sorted 🪩','Happy 2027! I’m on music duty 🪩','Music for the January 1 barbecue 🪩','The playlist for our next party 🪩'])[i]+'\n'+(w?w+'\n':'')+(wtxt?L('Pide el tuyo y guarda la playlist 👇','Get yours and save the playlist 👇'):L('Guarda la playlist y pide tu deseo 👇','Save the playlist and make a wish 👇'))+'\n'+WEB)};
+let fase=-1;const upd=()=>{$('wa2').hidden=!wtxt;$('wa2').href=$('wa').href=wa(L('Todos los años digo que va a ser mi año 🤞\n(Este trae playlist, cábalas, abrazos de medianoche y baile hasta el amanecer.)\nPlay a las 9PM 🪩🥂','Every year I say it’s going to be my year 🤞\n(This one comes with a playlist, lucky charms, midnight hugs and dancing until sunrise.)\nPress play at 9PM 🪩🥂')+'\n'+WEB)};
 const fmt=s=>{const d=Math.floor(s/86400);return(d?d+(d>1?L(' días ',' days '):L(' día ',' day ')):'')+p2(Math.floor(s/3600)%24)+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
 // antes: cuenta regresiva; hasta las 10:00 del 1: fiesta; hasta el 3: asado; después: sirve todo el año
 let tm;const tick=()=>{const now=Date.now(),h=(now-M)/36e5,f=h<0?0:h<10?1:h<72?2:3;
