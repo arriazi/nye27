@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>2027 va a ser mi año</title>
-<meta name="claude:search" content="Página interactiva de una fiesta de Año Nuevo 2027. Reúne la playlist en Spotify y YouTube, permite arrastrar la hora de la noche para ver qué canción suena, jugar un memorice de 12 uvas con cábalas y tirar una moneda al pozo de los deseos, que responde con un deseo cómico y su canción. Fondo azul intenso, coral y amarillo, con una rana y un tiburón en bicicleta disco. Al tocar la bicicleta suena una cumbia instrumental. También: link in bio, árbol de links, linktree.">
+<meta name="claude:search" content="Página interactiva de una fiesta de Año Nuevo 2027. Reúne la playlist en Spotify y YouTube, permite arrastrar la hora de la noche para ver qué canción suena, jugar un memorice de 12 uvas con cábalas y tirar una moneda al pozo de los deseos, que responde con un deseo cómico y su canción. Fondo azul intenso, coral y amarillo, con una rana y un tiburón en bicicleta disco. Al tocar la bicicleta suena El Danubio Azul en cumbia. También: link in bio, árbol de links, linktree.">
 <meta name="description" content="Dale play a las 21:00, juega el memorice de las 12 uvas y tira una moneda al pozo de los deseos.">
 <meta property="og:type" content="website"><meta property="og:title" content="2027 va a ser mi año | NYE Party"><meta property="og:description" content="Dale play a las 21:00, juega el memorice de las 12 uvas y tira una moneda al pozo de los deseos.">
 <meta property="og:url" content="https://arriazi.github.io/nye27/"><meta property="og:image" content="https://arriazi.github.io/nye27/vista-previa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -325,12 +325,9 @@ $('go').onclick=()=>{deal();$('score').textContent='Detrás hay 6 cábalas repet
 // MÚSICA: melodías de dominio público en versión cumbia, tocadas por el navegador
 // cada compás: "paso,largo,nota"; ch: un acorde por medio compás
 const f=[41,[65,69,72]],c7=[36,[64,67,70]],bb=[46,[65,70,74]],pr=(n,bpm,ch,bars)=>{const mel={};bars.forEach((b,i)=>b&&b.split(' ').forEach(x=>{const[p,l,m]=x.split(',').map(Number);mel[i*16+p]=[m,l]}));return{n,q:15/bpm,ch,mel,loop:bars.length*16}};
-const o1='0,4,69 4,4,69 8,4,70 12,4,72',o2='0,4,72 4,4,70 8,4,69 12,4,67',o3='0,4,65 4,4,65 8,4,67 12,4,69',o4='0,6,67 6,2,65 8,7,65',o5=['f','f','c','c','f','f','c','f'];
-const cn=['0,7,65 8,2,67 10,2,70 12,2,69 14,2,67','0,3,72 4,3,72 8,2,72 10,2,74 12,2,69 14,2,70','0,3,67 4,3,67 8,2,67 10,2,70 12,2,69 14,2,67'],cq='fcffccfcfcffccff';
 const K=x=>[...x].map(q=>({f,c:c7,b:bb})[q]);
-const TR=[pr('Himno a la Alegría',112,K('ffccffccffccffcfccfcccccffccffcf'),[o1,o2,o3,'0,6,69 6,2,67 8,7,67',o1,o2,o3,o4,'0,4,67 4,4,67 8,4,69 12,4,65','0,4,67 4,2,69 6,2,70 8,4,69 12,4,65','0,4,67 4,2,69 6,2,70 8,4,69 12,4,67','0,4,65 4,4,67 8,7,60',o1,o2,o3,o4]),
-pr('Can-can',126,K(cq+cq),[...cn,'0,2,65 2,2,77 4,2,76 6,2,74 8,2,72 10,2,70 12,2,69 14,2,67',...cn,'0,2,65 2,2,72 4,2,67 6,2,69 8,6,65',...cn,'0,2,65 2,2,77 4,2,76 6,2,74 8,2,72 10,2,70 12,2,69 14,2,67',...cn,'0,2,65 2,2,72 4,2,67 6,2,69 8,6,65']),
-pr('La Cucaracha',112,K('ffffffccccccccff'),['0,5,65 6,3,69 10,2,60 12,2,60 14,2,60','0,5,65 6,8,69','0,4,65 4,2,65 6,2,64 8,2,64 10,2,62 12,2,62','0,8,60 10,2,60 12,2,60 14,2,60','0,5,64 6,3,67 10,2,60 12,2,60 14,2,60','0,5,64 6,8,67','0,4,72 4,2,74 6,2,72 8,2,70 10,2,69 12,2,67','0,8,65 10,2,60 12,2,60 14,2,60'])];
+// El Danubio Azul, Johann Strauss hijo, 1867
+const TR=[pr('El Danubio Azul',116,K('ffffffccccccccffffffffbbbbfffccf'),['0,3,53 3,3,57 6,2,60 8,3,60 11,3,72 14,2,72','3,3,69 6,2,69 14,2,53','0,3,53 3,3,57 6,2,60 8,3,60 11,3,72 14,2,72','3,3,70 6,2,70 14,2,52','0,3,52 3,3,55 6,2,62 8,3,62 11,3,74 14,2,74','3,3,70 6,2,70 14,2,52','0,3,52 3,3,55 6,2,62 8,3,62 11,3,74 14,2,74','3,3,69 6,2,69 14,2,53','0,3,53 3,3,57 6,2,60 8,3,65 11,3,77 14,2,77','3,3,72 6,2,72 14,2,53','0,3,53 3,3,57 6,2,60 8,3,65 11,3,77 14,2,77','3,3,74 6,2,74 14,2,55','0,3,55 3,3,58 6,2,62 8,9,62','3,3,59 6,2,60 8,10,69','3,3,65 6,2,57 8,6,57 14,2,55','0,6,62 6,2,60 8,5,53 14,2,53'])];
 let tk=-1;
 const hz=m=>440*2**((m-69)/12);
 function tone(x,out,ty,f,t,d,v,cut){const o=x.createOscillator(),g=x.createGain(),l=x.createBiquadFilter();o.type=ty;o.frequency.value=f;l.frequency.value=cut;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.setValueAtTime(v*.8,t+Math.max(.02,d-.05));g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(l).connect(g).connect(out);o.start(t);o.stop(t+d+.02);return o}
